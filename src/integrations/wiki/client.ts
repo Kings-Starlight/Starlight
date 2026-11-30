@@ -28,13 +28,13 @@ export class WikiClient {
   public pageSize: number;
   readonly blueprints: WikiBlueprintEndpoints;
 
-  constructor() {
+  constructor(pageSize = 10) {
     this.http = new HttpClient({
       baseUrl: "https://api.star-citizen.wiki/api/",
       headers: {},
     });
 
-    this.pageSize = 10;
+    this.pageSize = pageSize;
     this.blueprints = new WikiBlueprintEndpoints(this);
   }
 
