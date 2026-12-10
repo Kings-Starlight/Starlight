@@ -1,6 +1,7 @@
 import type z from "zod";
 import { HttpClient } from "../shared/http";
 import { WikiBlueprintEndpoints } from "./endpoints/blueprints";
+import { WikiCommodityEndpoints } from "./endpoints/commodities";
 import {
   type WikiMetaSchema,
   type WikiPaginatedMetaSchema,
@@ -27,6 +28,7 @@ export class WikiClient {
 
   public pageSize: number;
   readonly blueprints: WikiBlueprintEndpoints;
+  readonly commodities: WikiCommodityEndpoints;
 
   constructor(pageSize = 10) {
     this.http = new HttpClient({
@@ -36,25 +38,26 @@ export class WikiClient {
 
     this.pageSize = pageSize;
     this.blueprints = new WikiBlueprintEndpoints(this);
+    this.commodities = new WikiCommodityEndpoints(this);
   }
 
   async get<T extends z.ZodType>(
     resource: string,
-    params: Record<string, string | number | undefined>,
+    params: Record<string, string | number | boolean | null | undefined>,
     schema: T,
     format: "paginated",
   ): Promise<PaginatedResponse<z.infer<T>>>;
 
   async get<T extends z.ZodType>(
     resource: string,
-    params: Record<string, string | number | undefined>,
+    params: Record<string, string | number | boolean | null | undefined>,
     schema: T,
     format: "standard",
   ): Promise<StandardResponse<z.infer<T>>>;
 
   async get(
     resource: string,
-    params: Record<string, string | number | undefined> = {},
+    params: Record<string, string | number | boolean | null | undefined> = {},
     schema: z.ZodType,
     format: ResponseFormat,
   ) {
