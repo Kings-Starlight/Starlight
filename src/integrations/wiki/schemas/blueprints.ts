@@ -16,7 +16,7 @@ export const BlueprintModifierRangeSchema = z.object({
 
 export const BlueprintModifierSchema = z.object({
   property_key: z.string().optional(),
-  property_uuid: z.string().nullable().optional(),
+  property_uuid: z.uuidv4().nullable().optional(),
   label: z.string().optional(),
   better_when: z.enum(["higher", "lower", "neutral"]).nullable().optional(),
   quality_range: BlueprintModifierQualityRangeSchema.optional(),
@@ -40,7 +40,7 @@ export const BlueprintModifierSchema = z.object({
 // ----------------------------------------
 
 export const BlueprintOutputSchema = z.object({
-  uuid: z.string().nullable().optional(),
+  uuid: z.uuidv4().nullable().optional(),
   name: z.string().nullable().optional(),
   class: z.string().nullable().optional(),
   type: z.string().nullable().optional(),
@@ -58,8 +58,8 @@ export const BlueprintOutputSchema = z.object({
 export const BlueprintIngredientSchema = z.object({
   name: z.string().nullable().optional(),
   kind: z.enum(["resource", "item"]).nullable().optional(),
-  resource_type_uuid: z.string().nullable().optional(),
-  item_uuid: z.string().nullable().optional(),
+  resource_type_uuid: z.uuidv4().nullable().optional(),
+  item_uuid: z.uuidv4().nullable().optional(),
   quantity_scu: z.number().nullable().optional(),
   quantity: z.number().nullable().optional(),
   link: z.string().nullable().optional(),
@@ -68,7 +68,7 @@ export const BlueprintIngredientSchema = z.object({
 
 export const BlueprintDismantleReturnSummarySchema = z.object({
   name: z.string().nullable().optional(),
-  resource_type_uuid: z.string().nullable().optional(),
+  resource_type_uuid: z.uuidv4().nullable().optional(),
   quantity_scu: z.number().nullable().optional(),
   link: z.string().nullable().optional(),
   web_url: z.string().nullable().optional(),
@@ -99,7 +99,7 @@ export const BlueprintRequirementChildSchema: z.ZodType<{
   z.object({
     key: z.string().nullable().optional(),
     kind: z.enum(["group", "resource", "item"]).nullable().optional(),
-    uuid: z.string().nullable().optional(),
+    uuid: z.uuidv4().nullable().optional(),
     name: z.string().nullable().optional(),
     required_count: z.number().nullable().optional(),
     quantity: z.number().nullable().optional(),
@@ -135,7 +135,7 @@ export const BlueprintRequirementNodeSchema: z.ZodType<{
     kind: z.enum(["root", "group", "resource", "item"]).nullable().optional(),
     key: z.string().nullable().optional(),
     name: z.string().nullable().optional(),
-    uuid: z.string().nullable().optional(),
+    uuid: z.uuidv4().nullable().optional(),
     required_count: z.number().nullable().optional(),
     quantity: z.number().nullable().optional(),
     quantity_scu: z.number().nullable().optional(),
@@ -161,7 +161,7 @@ export const BlueprintTierSchema = z.object({
 
 export const BlueprintSummaryPropertySchema = z.object({
   property_key: z.string().optional(),
-  property_uuid: z.string().nullable().optional(),
+  property_uuid: z.uuidv4().nullable().optional(),
   label: z.string().optional(),
   better_when: z.enum(["higher", "lower", "neutral"]).nullable().optional(),
 });
@@ -197,7 +197,7 @@ export const BlueprintUnlockingMissionsGroupedSchema = z.object({
 
 export const BlueprintAspectInputSchema = z.object({
   kind: z.string().optional(),
-  uuid: z.string().nullable().optional(),
+  uuid: z.uuidv4().nullable().optional(),
   name: z.string().optional(),
   quantity: z.number().nullable().optional(),
   quantity_scu: z.number().nullable().optional(),
@@ -249,10 +249,10 @@ export const BlueprintAspectsSchema = z.object({
 // ----------------------------------------
 
 export const BlueprintSchema = z.object({
-  uuid: z.string().optional(),
+  uuid: z.uuidv4().optional(),
   key: z.string().optional(),
-  category_uuid: z.string().optional(),
-  output_item_uuid: z.string().optional(),
+  category_uuid: z.uuidv4().optional(),
+  output_item_uuid: z.uuidv4().optional(),
   output_name: z.string().nullable().optional(),
   output_class: z.string().nullable().optional(),
   craft_time_seconds: z.number().nullable().optional(),
