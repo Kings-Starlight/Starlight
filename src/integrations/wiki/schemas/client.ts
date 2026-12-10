@@ -27,14 +27,17 @@ export const WikiPaginationLinksSchema = z.object({
 
 export const WikiMetaSchema = z.object({
   processed_at: z.string(),
-  resource: z.object({
-    type: z.string(),
-    uuid: z.uuid(),
-    slug: z.string(),
-    api_url: z.string(),
-    web_url: z.string(),
-    version: z.string(),
-  }),
+  valid_relations: z.array(z.string()).optional(),
+  resource: z
+    .object({
+      type: z.string().optional(),
+      uuid: z.uuid().optional(),
+      slug: z.string().optional(),
+      api_url: z.string().optional(),
+      web_url: z.string().optional(),
+      version: z.string().optional(),
+    })
+    .optional(),
 });
 
 export const WikiPaginatedResponseSchema = <T extends z.ZodType>(dataSchema: T) =>

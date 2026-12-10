@@ -9,7 +9,7 @@ export class WikiBlueprintEndpoints {
    * Provides some filters to sort and narrow the search scope.
    * @param filters
    * @param filters.pageNumber used to navigate through paginated results
-   * @param filters.sort how to sort the returned results
+   * @param filters.sort how to sort the returned results. Prefix `-` for descending
    * @param filters.query Search blueprints by crafted item name
    * @param filters.outputUUID The UUID of the crafted item
    * @param filters.outputType The type of item the crafted result will be

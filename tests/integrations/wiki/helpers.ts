@@ -65,7 +65,8 @@ export async function requestMadeBy(
   wikiReplies(reply, format);
   await call();
 
-  const url = new URL(String(fetchMock.mock.calls[0]?.[0]));
+  const lastCall = fetchMock.mock.calls.at(-1);
+  const url = new URL(String(lastCall?.[0]));
 
   return {
     path: url.pathname,
