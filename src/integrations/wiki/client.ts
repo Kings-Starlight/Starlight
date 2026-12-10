@@ -1,6 +1,7 @@
 import type z from "zod";
 import { HttpClient } from "../shared/http";
 import { WikiBlueprintEndpoints } from "./endpoints/blueprints";
+import { WikiCommodityEndpoints } from "./endpoints/commodities";
 import {
   type WikiMetaSchema,
   type WikiPaginatedMetaSchema,
@@ -8,7 +9,6 @@ import {
   type WikiPaginationLinksSchema,
   WikiResponseSchema,
 } from "./schemas/client";
-import { WikiCommodityEndpoints } from "./endpoints/commodities";
 
 type PaginatedResponse<T> = {
   data: T[];

@@ -1,4 +1,3 @@
-import z from "zod";
 import type { WikiClient } from "../client";
 import { CommodityDetailSchema, CommoditySchema } from "../schemas/commodities";
 
