@@ -6,7 +6,7 @@ import { z } from "zod";
 
 export const CommodityVersionSchema = z.object({
   name: z.string().optional(),
-  uuid: z.string().optional(),
+  uuid: z.uuidv4().optional(),
   web_url: z.string().optional(),
   link: z.string().optional(),
 });
@@ -22,7 +22,7 @@ export const CommodityImageSchema = z.object({
 });
 
 export const CommodityLinkSchema = z.object({
-  uuid: z.string().optional(),
+  uuid: z.uuidv4().optional(),
   key: z.string().optional(),
   name: z.string().optional(),
   display_name: z.string().optional(),
@@ -81,7 +81,7 @@ export const CommodityIndexLocationSchema = z.object({
   type: z.string().nullable().optional(),
   parent_name: z.string().nullable().optional(),
   parent_type: z.string().nullable().optional(),
-  uuid: z.string().nullable().optional(),
+  uuid: z.uuidv4().nullable().optional(),
   link: z.string().nullable().optional(),
   entries: z.array(CommodityIndexLocationEntrySchema).optional(),
 });
@@ -126,7 +126,7 @@ export const ClusteringSchema = z.object({
 export const MaterialEntrySchema = z.object({
   key: z.string().nullable().optional(),
   name: z.string().nullable().optional(),
-  uuid: z.string().nullable().optional(),
+  uuid: z.uuidv4().nullable().optional(),
   is_current: z.boolean().optional(),
 
   quality_min: z.number().nullable().optional(),
@@ -189,7 +189,7 @@ export const DepositBaseSchema = z.object({
 /* -------------------------------------------------------------------------- */
 
 export const CommodityDepositGroupSchema = DepositBaseSchema.extend({
-  resource_uuid: z.string().nullable().optional(),
+  resource_uuid: z.uuidv4().nullable().optional(),
   group_name: z.string().optional(),
   resource_kind: z.string().nullable().optional(),
 }).extend(CommodityLinkSchema.shape);
@@ -204,9 +204,9 @@ export const CommodityShowLocationSchema = CommodityLinkSchema.extend({
 
   parent_name: z.string().nullable().optional(),
   parent_type: z.string().nullable().optional(),
-  parent_uuid: z.string().nullable().optional(),
+  parent_uuid: z.uuidv4().nullable().optional(),
 
-  uuid: z.string().nullable().optional(),
+  uuid: z.uuidv4().nullable().optional(),
   link: z.string().nullable().optional(),
 
   group_probability: z.number().optional(),
@@ -233,7 +233,7 @@ export const CommoditySystemGroupSchema = CommodityLinkSchema.extend({
 export const CommodityBlueprintSchema = z.object({
   key: z.string().optional(),
   output_name: z.string().optional(),
-  output_item_uuid: z.string().nullable().optional(),
+  output_item_uuid: z.uuidv4().nullable().optional(),
   craft_time_label: z.string().optional(),
   web_url: z.string().optional(),
   link: z.string().optional(),
@@ -241,7 +241,7 @@ export const CommodityBlueprintSchema = z.object({
 
 export const CommodityItemSchema = z.object({
   name: z.string().optional(),
-  uuid: z.string().nullable().optional(),
+  uuid: z.uuidv4().nullable().optional(),
   type: z.string().nullable().optional(),
   type_label: z.string().nullable().optional(),
   sub_type: z.string().nullable().optional(),
