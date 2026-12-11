@@ -26,12 +26,12 @@ export const WikiPaginationLinksSchema = z.object({
 });
 
 export const WikiMetaSchema = z.object({
-  processed_at: z.string(),
+  processed_at: z.string().optional(),
   valid_relations: z.array(z.string()).optional(),
   resource: z
     .object({
       type: z.string().optional(),
-      uuid: z.uuid().optional(),
+      uuid: z.uuidv4().optional(),
       slug: z.string().optional(),
       api_url: z.string().optional(),
       web_url: z.string().optional(),
