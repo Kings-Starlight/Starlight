@@ -11,6 +11,7 @@ import {
   type WikiPaginationLinksSchema,
   WikiResponseSchema,
 } from "./schemas/client";
+import { WikiItemEndpoints } from "./endpoints/items";
 
 type PaginatedResponse<T> = {
   data: T[];
@@ -33,6 +34,7 @@ export class WikiClient {
   readonly commodities: WikiCommodityEndpoints;
   readonly factions: WikiFactionEndpoints;
   readonly versions: WikiVersionEndpoints;
+  readonly items: WikiItemEndpoints;
 
   constructor(pageSize = 10) {
     this.http = new HttpClient({
@@ -45,6 +47,7 @@ export class WikiClient {
     this.commodities = new WikiCommodityEndpoints(this);
     this.factions = new WikiFactionEndpoints(this);
     this.versions = new WikiVersionEndpoints(this);
+    this.items = new WikiItemEndpoints(this);
   }
 
   async get<T extends z.ZodType>(
