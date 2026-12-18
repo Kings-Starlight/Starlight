@@ -3,6 +3,7 @@ import { HttpClient } from "../shared/http";
 import { WikiBlueprintEndpoints } from "./endpoints/blueprints";
 import { WikiCommodityEndpoints } from "./endpoints/commodities";
 import { WikiFactionEndpoints } from "./endpoints/factions";
+import { WikiItemEndpoints } from "./endpoints/items";
 import { WikiVersionEndpoints } from "./endpoints/versions";
 import {
   type WikiMetaSchema,
@@ -11,7 +12,6 @@ import {
   type WikiPaginationLinksSchema,
   WikiResponseSchema,
 } from "./schemas/client";
-import { WikiItemEndpoints } from "./endpoints/items";
 
 type PaginatedResponse<T> = {
   data: T[];
