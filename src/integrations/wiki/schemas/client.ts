@@ -50,5 +50,5 @@ export const WikiPaginatedResponseSchema = <T extends z.ZodType>(dataSchema: T) 
 export const WikiResponseSchema = <T extends z.ZodType>(dataSchema: T) =>
   z.object({
     data: dataSchema,
-    meta: WikiMetaSchema,
+    meta: WikiMetaSchema.optional(),
   });

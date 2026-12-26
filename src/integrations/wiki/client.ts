@@ -4,6 +4,7 @@ import { WikiBlueprintEndpoints } from "./endpoints/blueprints";
 import { WikiCommodityEndpoints } from "./endpoints/commodities";
 import { WikiFactionEndpoints } from "./endpoints/factions";
 import { WikiItemEndpoints } from "./endpoints/items";
+import { WikiSearchEndpoints } from "./endpoints/search";
 import { WikiVersionEndpoints } from "./endpoints/versions";
 import {
   type WikiMetaSchema,
@@ -35,6 +36,7 @@ export class WikiClient {
   readonly factions: WikiFactionEndpoints;
   readonly versions: WikiVersionEndpoints;
   readonly items: WikiItemEndpoints;
+  readonly search: WikiSearchEndpoints;
 
   constructor(pageSize = 10) {
     this.http = new HttpClient({
@@ -48,6 +50,7 @@ export class WikiClient {
     this.factions = new WikiFactionEndpoints(this);
     this.versions = new WikiVersionEndpoints(this);
     this.items = new WikiItemEndpoints(this);
+    this.search = new WikiSearchEndpoints(this);
   }
 
   async get<T extends z.ZodType>(
