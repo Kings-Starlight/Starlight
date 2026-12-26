@@ -3,6 +3,7 @@ import { HttpClient } from "../shared/http";
 import { WikiBlueprintEndpoints } from "./endpoints/blueprints";
 import { WikiCommodityEndpoints } from "./endpoints/commodities";
 import { WikiFactionEndpoints } from "./endpoints/factions";
+import { WikiItemEndpoints } from "./endpoints/items";
 import { WikiSearchEndpoints } from "./endpoints/search";
 import { WikiVersionEndpoints } from "./endpoints/versions";
 import {
@@ -34,6 +35,7 @@ export class WikiClient {
   readonly commodities: WikiCommodityEndpoints;
   readonly factions: WikiFactionEndpoints;
   readonly versions: WikiVersionEndpoints;
+  readonly items: WikiItemEndpoints;
   readonly search: WikiSearchEndpoints;
 
   constructor(pageSize = 10) {
@@ -47,6 +49,7 @@ export class WikiClient {
     this.commodities = new WikiCommodityEndpoints(this);
     this.factions = new WikiFactionEndpoints(this);
     this.versions = new WikiVersionEndpoints(this);
+    this.items = new WikiItemEndpoints(this);
     this.search = new WikiSearchEndpoints(this);
   }
 
