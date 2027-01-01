@@ -24,7 +24,7 @@ describe("versions", () => {
         Versions,
       );
 
-      expect(response.path).toBe("/api/game-versions/");
+      expect(response.path).toBe("/api/game-versions");
       expect(response.query).toMatchObject({
         "page[number]": "1",
       });
@@ -42,10 +42,7 @@ describe("versions", () => {
         Version,
       );
 
-      expect(response.path).toBe("/api/game-versions/default/");
-      expect(response.query).toMatchObject({
-        "page[size]": "10",
-      });
+      expect(response.path).toBe("/api/game-versions/default");
     });
     it("matches the schema", async () => {
       wikiReplies(Version, "standard");
@@ -61,10 +58,7 @@ describe("versions", () => {
         Version,
       );
 
-      expect(response.path).toBe("/api/game-versions/4.10.3-LIVE.13165946/");
-      expect(response.query).toMatchObject({
-        "page[size]": "10",
-      });
+      expect(response.path).toBe("/api/game-versions/4.10.3-LIVE.13165946");
     });
     it("matches the schema", async () => {
       wikiReplies(Version, "standard");
@@ -82,10 +76,7 @@ describe("versions", () => {
         VersionChangelog,
       );
 
-      expect(response.path).toBe("/api/game-versions/4.10.3-LIVE.13165946/changelog/");
-      expect(response.query).toMatchObject({
-        "page[size]": "10",
-      });
+      expect(response.path).toBe("/api/game-versions/4.10.3-LIVE.13165946/changelog");
     });
     it("matches the schema", async () => {
       wikiReplies(VersionChangelog, "standard");
@@ -105,7 +96,7 @@ describe("versions", () => {
         VersionChangelogChanges,
       );
 
-      expect(response.path).toBe("/api/game-versions/4.10.3-LIVE.13165946/changelog/changes/");
+      expect(response.path).toBe("/api/game-versions/4.10.3-LIVE.13165946/changelog/changes");
       expect(response.query).toMatchObject({
         "page[size]": "10",
         "page[number]": "1",

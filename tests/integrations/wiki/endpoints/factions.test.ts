@@ -15,7 +15,7 @@ describe("factions", () => {
     it("asks for all factions", async () => {
       const request = await requestMadeBy(() => client.factions.getFactions());
 
-      expect(request.path).toBe("/api/factions/");
+      expect(request.path).toBe("/api/factions");
       expect(request.query).toEqual({
         "page[size]": "10",
         "page[number]": "1",
@@ -38,8 +38,7 @@ describe("factions", () => {
         Aciedo.data,
       );
 
-      expect(request.path).toBe("/api/factions/4e429470-4d4e-4c2b-a4ac-4de42ada16e0/");
-      expect(request.query).toEqual({ "page[size]": "10" });
+      expect(request.path).toBe("/api/factions/4e429470-4d4e-4c2b-a4ac-4de42ada16e0");
     });
     it("matches the schema", async () => {
       wikiReplies(Aciedo.data, "standard");

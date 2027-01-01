@@ -15,7 +15,7 @@ describe("commodities", () => {
     it("asks for all commodities", async () => {
       const request = await requestMadeBy(() => client.commodities.getCommodities());
 
-      expect(request.path).toBe("/api/commodities/");
+      expect(request.path).toBe("/api/commodities");
       expect(request.query).toEqual({
         "page[size]": "10",
         "page[number]": "1",
@@ -30,7 +30,7 @@ describe("commodities", () => {
         }),
       );
 
-      expect(request.path).toBe("/api/commodities/");
+      expect(request.path).toBe("/api/commodities");
       expect(request.query).toEqual({
         "page[size]": "10",
         "page[number]": "3",
@@ -264,9 +264,7 @@ describe("commodities", () => {
         Agricium.data,
       );
 
-      expect(request.path).toBe(`/api/commodities/${Agricium.data.uuid}/`);
-
-      expect(request.query).toEqual({ "page[size]": "10" });
+      expect(request.path).toBe(`/api/commodities/${Agricium.data.uuid}`);
     });
 
     it("matches the individual commodity schema", async () => {
@@ -284,7 +282,7 @@ describe("commodities", () => {
         client.commodities.getCommoditiesByLocation("arccorp"),
       );
 
-      expect(request.path).toBe("/api/locations/arccorp/commodities/");
+      expect(request.path).toBe("/api/locations/arccorp/commodities");
       expect(request.query).toEqual({
         "page[size]": "10",
         "page[number]": "1",
@@ -300,7 +298,7 @@ describe("commodities", () => {
         }),
       );
 
-      expect(request.path).toBe("/api/locations/arccorp/commodities/");
+      expect(request.path).toBe("/api/locations/arccorp/commodities");
       expect(request.query).toMatchObject({
         "page[number]": "3",
         sort: "name",

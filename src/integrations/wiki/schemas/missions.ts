@@ -15,6 +15,9 @@ export const MissionSchema = z.object({
   description_variants: z.array(z.string()).nullable(),
   mission_type: z.string(),
   mission_giver: z.string(),
+  game_version: z.string(),
+  reward_items: z.any().nullable(),
+  web_url: z.string(),
   faction: z
     .object({
       name: z.string(),
@@ -365,7 +368,22 @@ export const MissionSchema = z.object({
       ),
     }),
   ),
-  merged_locations: z.object({}),
+  merged_locations: z
+    .object({
+      availability: z
+        .array(
+          z.object({
+            link: z.string(),
+            name: z.string(),
+            system: z.string(),
+            type: z.string(),
+            uuid: z.uuidv4(),
+            web_url: z.string(),
+          }),
+        )
+        .optional(),
+    })
+    .loose(),
   has_rewards: z.boolean(),
   has_combat_section: z.boolean(),
   has_locations: z.boolean(),
