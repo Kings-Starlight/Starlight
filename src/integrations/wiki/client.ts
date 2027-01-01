@@ -5,6 +5,7 @@ import { WikiCommodityEndpoints } from "./endpoints/commodities";
 import { WikiFactionEndpoints } from "./endpoints/factions";
 import { WikiItemEndpoints } from "./endpoints/items";
 import { WikiManufacturersEndpoints } from "./endpoints/manufacturers";
+import { WikiMissionsEndpoitns } from "./endpoints/missions";
 import { WikiSearchEndpoints } from "./endpoints/search";
 import { WikiVersionEndpoints } from "./endpoints/versions";
 import {
@@ -39,6 +40,7 @@ export class WikiClient {
   readonly items: WikiItemEndpoints;
   readonly search: WikiSearchEndpoints;
   readonly manufacturers: WikiManufacturersEndpoints;
+  readonly missions: WikiMissionsEndpoitns;
 
   constructor(pageSize = 10) {
     this.http = new HttpClient({
@@ -54,6 +56,7 @@ export class WikiClient {
     this.items = new WikiItemEndpoints(this);
     this.search = new WikiSearchEndpoints(this);
     this.manufacturers = new WikiManufacturersEndpoints(this);
+    this.missions = new WikiMissionsEndpoitns(this);
   }
 
   async get<T extends z.ZodType>(
@@ -80,7 +83,10 @@ export class WikiClient {
       format === "paginated" ? WikiPaginatedResponseSchema(schema) : WikiResponseSchema(schema);
 
     const response = responseSchema.parse(
-      await this.http.get<unknown>(`${resource}/`, { "page[size]": this.pageSize, ...params }),
+      await this.http.get<unknown>(`${resource}`, {
+        "page[size]": format === "paginated" ? this.pageSize : undefined,
+        ...params,
+      }),
     );
 
     return response;
