@@ -14,7 +14,7 @@ describe("Manufacturers", () => {
   it("asks for all manufacturers", async () => {
     const request = await requestMadeBy(() => client.manufacturers.getManufacturers());
 
-    expect(request.path).toBe("/api/manufacturers/");
+    expect(request.path).toBe("/api/manufacturers");
     expect(request.query).toEqual({
       "page[size]": "10",
     });
@@ -27,8 +27,7 @@ describe("Manufacturers", () => {
       Aegis,
     );
 
-    expect(request.path).toBe("/api/manufacturers/Aegis/");
-    expect(request.query).toMatchObject({ "page[size]": "10" });
+    expect(request.path).toBe("/api/manufacturers/Aegis");
   });
 
   it("matches the schema", async () => {

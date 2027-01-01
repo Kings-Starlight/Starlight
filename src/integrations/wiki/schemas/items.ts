@@ -353,7 +353,7 @@ const BlueprintOutputSchema = z.lazy(
         type_label: z.string().nullable().optional(),
         sub_type: z.string().nullable().optional(),
         subtype: z.string().nullable().optional(),
-        grade: z.string().nullable().optional(),
+        grade: z.string().or(z.number()).nullable().optional(),
         item_web_url: z.url().nullable().optional(),
       })
       .loose(),
@@ -889,7 +889,7 @@ const GamePortItemSchema = z.lazy(
           web_url: z.string().nullable().optional(),
           size: z.number().int().nullable().optional(),
           mass: z.number().nullable().optional(),
-          grade: z.string().nullable().optional(),
+          grade: z.string().or(z.number()).nullable().optional(),
           class: z.string().nullable().optional(),
           manufacturer: ManufacturerLinkSchema.nullable().optional(),
           resource_network: ResourceNetworkSchema.nullable().optional(),

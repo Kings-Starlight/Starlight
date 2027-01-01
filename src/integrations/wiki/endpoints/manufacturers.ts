@@ -1,4 +1,3 @@
-import z from "zod";
 import type { WikiClient } from "../client";
 import { ManufacturerSchema } from "../schemas/manufacturers";
 

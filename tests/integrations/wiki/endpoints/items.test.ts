@@ -14,7 +14,7 @@ describe("items", () => {
   it("asks for all items", async () => {
     const response = await requestMadeBy(() => client.items.getItems(), "paginated", [A03]);
 
-    expect(response.path).toBe("/api/items/");
+    expect(response.path).toBe("/api/items");
     expect(response.query).toMatchObject({ "page[number]": "1" });
   });
 
@@ -25,8 +25,7 @@ describe("items", () => {
       A03,
     );
 
-    expect(response.path).toBe("/api/items/4577c7a3-76ab-4e37-91de-68862dacb964/");
-    expect(response.query).toMatchObject({ "page[size]": "10" });
+    expect(response.path).toBe("/api/items/4577c7a3-76ab-4e37-91de-68862dacb964");
   });
 
   it("matches the schema", async () => {

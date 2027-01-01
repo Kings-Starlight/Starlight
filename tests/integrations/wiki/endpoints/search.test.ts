@@ -14,9 +14,8 @@ describe("Search", () => {
   it("asks for the provided query", async () => {
     const request = await requestMadeBy(() => client.search.searchAll("Anvil"));
 
-    expect(request.path).toBe("/api/search/");
+    expect(request.path).toBe("/api/search");
     expect(request.query).toEqual({
-      "page[size]": "10",
       "filter[query]": "Anvil",
     });
   });

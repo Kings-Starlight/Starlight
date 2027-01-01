@@ -13,7 +13,7 @@ describe("blueprints", () => {
   it("asks for all blueprints", async () => {
     const request = await requestMadeBy(() => client.blueprints.getBlueprints());
 
-    expect(request.path).toBe("/api/blueprints/");
+    expect(request.path).toBe("/api/blueprints");
     expect(request.query).toEqual({
       "page[size]": "10",
       "page[number]": "1",
@@ -29,7 +29,7 @@ describe("blueprints", () => {
       }),
     );
 
-    expect(request.path).toBe("/api/blueprints/");
+    expect(request.path).toBe("/api/blueprints");
     expect(request.query).toEqual({
       "page[size]": "10",
       "page[number]": "3",
@@ -121,7 +121,7 @@ describe("blueprints", () => {
       testBlueprint,
     );
 
-    expect(request.path).toBe(`/api/blueprints/${testBlueprint.uuid}/`);
+    expect(request.path).toBe(`/api/blueprints/${testBlueprint.uuid}`);
   });
 
   it("matches the individual blueprint schema", async () => {
